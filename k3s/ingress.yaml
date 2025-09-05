@@ -1,11 +1,13 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: jusupfront-ingress
+  name: jusupfront
+  # ЛЮБОЙ из вариантов:
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+    kubernetes.io/ingress.class: traefik
+  # ИЛИ вместо аннотации:
+  # ingressClassName: traefik
 spec:
-  ingressClassName: nginx  # ⬅️ БЫЛО: traefik
   rules:
     - host: jusupfront.compnet.kz
       http:
@@ -14,6 +16,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: jusupfront-service
+                name: jusupfront
                 port:
                   number: 80
